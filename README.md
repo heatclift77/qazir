@@ -1,0 +1,2 @@
+# qazir
+simple pos system
