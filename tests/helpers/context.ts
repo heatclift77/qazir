@@ -50,6 +50,6 @@ export function createTestContext(): TestContext {
     settings,
     cash,
     cashService: createCashService({ db, cash, sales }),
-    saleService: createSaleService({ db, products, settings, cash }),
+    saleService: createSaleService({ db, products, cash }),
   };
 }

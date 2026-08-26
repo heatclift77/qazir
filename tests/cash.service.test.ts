@@ -15,7 +15,6 @@ async function seedAndOpen(
     price: 10_000,
     stock: 50,
   });
-  ctx.settings.setTaxRate(0.1);
   const session = await ctx.cashService.openSession(ACTOR, {
     registerId: ctx.cash.listRegisters()[0].id,
     openingFloat,
@@ -65,15 +64,15 @@ describe("CashService", () => {
   it("penjualan tunai menambah kas yang diharapkan & tercatat di payment", async () => {
     const sessionId = await seedAndOpen(ctx, 100_000);
 
-    // 2 × 10.000 = 20.000; pajak 10% = 2.000 → total 22.000.
+    // 2 × 10.000 = 20.000 (tanpa pajak) → total 20.000.
     await checkoutCash(ctx, 2);
 
     const report = ctx.cashService.getSessionReport(sessionId, "x");
     expect(report.transactions).toBe(1);
     expect(report.itemsSold).toBe(2);
-    expect(report.netSales).toBe(22_000);
-    expect(report.cashSales).toBe(22_000);
-    expect(report.expectedCash).toBe(122_000);
+    expect(report.netSales).toBe(20_000);
+    expect(report.cashSales).toBe(20_000);
+    expect(report.expectedCash).toBe(120_000);
 
     // Payment terpisah dari sale dan tersimpan.
     const payments = ctx.db.prepare("SELECT * FROM payments").all() as Array<{
@@ -83,7 +82,7 @@ describe("CashService", () => {
     }>;
     expect(payments).toHaveLength(1);
     expect(payments[0].method).toBe("cash");
-    expect(payments[0].amount).toBe(22_000);
+    expect(payments[0].amount).toBe(20_000);
 
     // Sale terhubung ke sesi.
     const saleRow = ctx.db.prepare("SELECT session_id FROM sales").get() as {
@@ -110,23 +109,23 @@ describe("CashService", () => {
     });
 
     const report = ctx.cashService.getSessionReport(sessionId, "x");
-    // 100.000 + 11.000 + 50.000 − 20.000 = 141.000.
-    expect(report.expectedCash).toBe(141_000);
+    // 100.000 + 10.000 + 50.000 − 20.000 = 140.000.
+    expect(report.expectedCash).toBe(140_000);
     expect(report.movementIn).toBe(50_000);
     expect(report.movementOut).toBe(20_000);
   });
 
   it("menutup sesi dengan selisih (variance) sesuai hitungan fisik", async () => {
     const sessionId = await seedAndOpen(ctx, 100_000);
-    await checkoutCash(ctx, 1); // expected cash = 111.000
+    await checkoutCash(ctx, 1); // expected cash = 110.000
 
-    // Kasir menghitung fisik 110.000 → variance −1.000.
+    // Kasir menghitung fisik 109.000 → variance −1.000.
     const zReport = await ctx.cashService.closeSession(ACTOR, sessionId, {
-      countedCash: 110_000,
+      countedCash: 109_000,
       note: "Setor gantian",
     });
 
-    expect(zReport.countedCash).toBe(110_000);
+    expect(zReport.countedCash).toBe(109_000);
     expect(zReport.variance).toBe(-1_000);
     expect(zReport.closedAt).toBeTruthy();
 

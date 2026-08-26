@@ -35,7 +35,6 @@ describe("SaleService.checkout", () => {
 
   beforeEach(() => {
     ctx = createTestContext();
-    ctx.settings.setTaxRate(0.1);
   });
 
   it("memproses transaksi tunai dengan perhitungan benar", async () => {
@@ -53,36 +52,36 @@ describe("SaleService.checkout", () => {
       CASHIER
     );
 
-    // Subtotal 2 × 10.000 = 20.000; pajak 10% = 2.000; total = 22.000.
+    // Subtotal 2 × 10.000 = 20.000; total = 20.000 (tanpa pajak).
     expect(sale.subtotal).toBe(20_000);
-    expect(sale.taxAmount).toBe(2_000);
-    expect(sale.total).toBe(22_000);
+    expect(sale.taxAmount).toBe(0);
+    expect(sale.total).toBe(20_000);
     expect(sale.amountPaid).toBe(50_000);
-    expect(sale.changeDue).toBe(28_000);
+    expect(sale.changeDue).toBe(30_000);
     expect(sale.receiptNo).toMatch(/^INV-\d{8}-\d{5}$/);
     expect(sale.cashierName).toBe(CASHIER.name);
     expect(sale.items).toHaveLength(1);
   });
 
-  it("menerapkan diskon sebelum pajak", async () => {
+  it("menerapkan diskon pada total", async () => {
     const [a] = seedProducts(ctx);
     await openSession(ctx);
 
     const sale = await ctx.saleService.checkout(
       {
         items: [{ productId: a.id, quantity: 1 }],
-        paymentMethod: "qris",
+        paymentMethod: "cash",
         discount: 2_000,
         note: "",
       },
       CASHIER
     );
 
-    // (10.000 − 2.000) = 8.000; pajak 10% = 800; total = 8.800.
+    // (10.000 − 2.000) = 8.000; total = 8.000 (tanpa pajak).
     expect(sale.subtotal).toBe(10_000);
     expect(sale.discount).toBe(2_000);
-    expect(sale.taxAmount).toBe(800);
-    expect(sale.total).toBe(8_800);
+    expect(sale.taxAmount).toBe(0);
+    expect(sale.total).toBe(8_000);
   });
 
   it("mengurangi stok produk setelah transaksi", async () => {
@@ -95,7 +94,7 @@ describe("SaleService.checkout", () => {
           { productId: a.id, quantity: 3 },
           { productId: b.id, quantity: 2 },
         ],
-        paymentMethod: "card",
+        paymentMethod: "cash",
         note: "",
       },
       CASHIER

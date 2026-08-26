@@ -41,7 +41,7 @@ export function migrate(db: Db): void {
       tax_amount INTEGER NOT NULL DEFAULT 0,
       discount INTEGER NOT NULL DEFAULT 0,
       total INTEGER NOT NULL,
-      payment_method TEXT NOT NULL DEFAULT 'cash' CHECK (payment_method IN ('cash', 'qris', 'card')),
+      payment_method TEXT NOT NULL DEFAULT 'cash' CHECK (payment_method IN ('cash')),
       amount_paid INTEGER NOT NULL DEFAULT 0,
       change_due INTEGER NOT NULL DEFAULT 0,
       cashier_id INTEGER REFERENCES users(id),
@@ -68,7 +68,7 @@ export function migrate(db: Db): void {
     CREATE TABLE IF NOT EXISTS payments (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       sale_id INTEGER NOT NULL REFERENCES sales(id),
-      method TEXT NOT NULL CHECK (method IN ('cash', 'qris', 'card')),
+      method TEXT NOT NULL CHECK (method IN ('cash')),
       amount INTEGER NOT NULL CHECK (amount >= 0),
       change_due INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL
@@ -127,12 +127,8 @@ export function migrate(db: Db): void {
   ensureColumn(db, "sales", "note", "TEXT NOT NULL DEFAULT ''");
   ensureColumn(db, "sales", "session_id", "INTEGER");
 
-  // Seed
+   // Seed
   const now = new Date().toISOString();
-
-  db.prepare(
-    "INSERT OR IGNORE INTO settings (key, value) VALUES ('tax_rate', '0.11')"
-  ).run();
 
   const registerCount = (
     db.prepare("SELECT COUNT(*) AS c FROM cash_registers").get() as { c: number }

@@ -3,7 +3,6 @@ import type {
   Paginated,
   ProductRepository,
 } from "@/server/modules/products/product.repository";
-import type { SettingService } from "@/server/modules/settings/setting.service";
 import {
   createSaleRepository,
   type SaleDto,
@@ -26,7 +25,6 @@ export interface SaleService {
 export interface SaleServiceDeps {
   db: Db;
   products: ProductRepository;
-  settings: SettingService;
   cash: CashRepository;
 }
 
@@ -69,9 +67,8 @@ export function createSaleService(deps: SaleServiceDeps): SaleService {
       const note = input.note ?? "";
 
       const discount = Math.min(requestedDiscount, grossSubtotal);
-      const taxable = grossSubtotal - discount;
-      const taxAmount = Math.round(taxable * deps.settings.getTaxRate());
-      const total = taxable + taxAmount;
+      const taxAmount = 0;
+      const total = grossSubtotal - discount;
 
       const amountPaid =
         paymentMethod === "cash" ? (input.amountPaid ?? total) : total;

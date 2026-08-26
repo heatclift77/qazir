@@ -1,15 +1,15 @@
 "use client";
 
 import type { Sale } from "@/features/sales/hooks";
-import { formatDateTime, formatRupiah } from "@/lib/format";
+import { formatDateTime } from "@/lib/format";
+import { useCurrencyFormat } from "@/features/settings/currency-provider";
 
 const PAYMENT_LABELS: Record<string, string> = {
   cash: "Tunai",
-  qris: "QRIS",
-  card: "Kartu",
 };
 
 export function Receipt({ sale }: { sale: Sale }) {
+  const { format } = useCurrencyFormat();
   return (
     <div className="mx-auto w-full max-w-72 bg-white p-4 font-mono text-xs text-black">
       <div className="text-center">
@@ -51,12 +51,12 @@ export function Receipt({ sale }: { sale: Sale }) {
                 {item.productName}
                 <br />
                 <span className="whitespace-nowrap">
-                  {formatRupiah(item.price)}/pcs
+                  {format(item.price)}/pcs
                 </span>
               </td>
               <td className="py-1 text-center">{item.quantity}</td>
               <td className="py-1 text-right whitespace-nowrap">
-                {formatRupiah(item.subtotal)}
+                {format(item.subtotal)}
               </td>
             </tr>
           ))}
@@ -68,30 +68,26 @@ export function Receipt({ sale }: { sale: Sale }) {
       <div className="space-y-0.5">
         <div className="flex justify-between">
           <span>Subtotal</span>
-          <span>{formatRupiah(sale.subtotal)}</span>
+          <span>{format(sale.subtotal)}</span>
         </div>
         {sale.discount > 0 && (
           <div className="flex justify-between">
             <span>Diskon</span>
-            <span>-{formatRupiah(sale.discount)}</span>
+            <span>-{format(sale.discount)}</span>
           </div>
         )}
-        <div className="flex justify-between">
-          <span>Pajak</span>
-          <span>{formatRupiah(sale.taxAmount)}</span>
-        </div>
         <div className="mt-1 flex justify-between border-t border-black pt-1 text-sm font-bold">
           <span>TOTAL</span>
-          <span>{formatRupiah(sale.total)}</span>
+          <span>{format(sale.total)}</span>
         </div>
         <div className="flex justify-between">
           <span>Bayar ({PAYMENT_LABELS[sale.paymentMethod] ?? sale.paymentMethod})</span>
-          <span>{formatRupiah(sale.amountPaid)}</span>
+          <span>{format(sale.amountPaid)}</span>
         </div>
         {sale.changeDue > 0 && (
           <div className="flex justify-between">
             <span>Kembali</span>
-            <span>{formatRupiah(sale.changeDue)}</span>
+            <span>{format(sale.changeDue)}</span>
           </div>
         )}
       </div>

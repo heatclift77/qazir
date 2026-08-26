@@ -4,20 +4,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLogout, useMe } from "@/features/auth/hooks";
+import { useTranslation } from "@/features/settings/language-provider";
 import { Spinner } from "@/components/ui/card";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Dashboard", icon: "M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10" },
-  { href: "/kasir", label: "Kasir", icon: "M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" },
-  { href: "/kas", label: "Kas", icon: "M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2M14 13h6v4h-6a2 2 0 110-4z" },
-  { href: "/produk", label: "Produk", icon: "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" },
-  { href: "/penjualan", label: "Penjualan", icon: "M9 17v-6h6v6m-9 4h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" },
+  { href: "/", icon: "M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10", key: "nav.dashboard" },
+  { href: "/kasir", icon: "M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z", key: "nav.cashier" },
+  { href: "/kas", icon: "M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2M14 13h6v4h-6a2 2 0 110-4z", key: "nav.cash" },
+  { href: "/produk", icon: "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4", key: "nav.products" },
+  { href: "/penjualan", icon: "M9 17v-6h6v6m-9 4h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z", key: "nav.sales" },
+  { href: "/pengaturan", icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z", key: "nav.settings" },
 ];
 
 const ADMIN_NAV = {
   href: "/pengguna",
-  label: "Pengguna",
   icon: "M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87M16 3.13a4 4 0 010 7.75M12 7a4 4 0 11-8 0 4 4 0 018 0z",
+  key: "nav.users",
 };
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -25,6 +27,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { data: user, isLoading } = useMe();
   const logout = useLogout();
+  const { t } = useTranslation();
 
   const navItems = user?.role === "admin" ? [...NAV_ITEMS, ADMIN_NAV] : NAV_ITEMS;
 
@@ -51,7 +54,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </span>
         <div>
           <p className="text-base font-bold text-gray-900">Qazir POS</p>
-          <p className="text-xs text-gray-500">Retail Kasir</p>
+          <p className="text-xs text-gray-500">{t("app.tagline")}</p>
         </div>
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 pb-4">
@@ -71,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <svg className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
                 <path strokeLinecap="round" strokeLinejoin="round" d={item.icon} />
               </svg>
-              {item.label}
+              {t(item.key)}
             </Link>
           );
         })}
@@ -84,7 +87,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           disabled={logout.isPending}
           className="min-h-10 w-full rounded-lg px-3 py-1.5 text-left text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
         >
-          Keluar
+          {t("app.logout")}
         </button>
       </div>
     </>
@@ -114,20 +117,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="flex items-center justify-between gap-2 px-4 py-3">
             <button
               onClick={() => setDrawerOpen(true)}
-              className="-ml-1 flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-gray-700 transition hover:bg-gray-100"
-              aria-label="Buka menu"
+               className="-ml-1 flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-gray-700 transition hover:bg-gray-100"
+               aria-label={t("app.openMenu")}
             >
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
             <span className="text-lg font-bold text-gray-900">Qazir POS</span>
-            <button
+             <button
               onClick={() => logout.mutate()}
               disabled={logout.isPending}
               className="flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold text-red-600"
             >
-              Keluar
+              {t("app.logout")}
             </button>
           </div>
         </header>

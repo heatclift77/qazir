@@ -4,11 +4,15 @@ import Link from "next/link";
 import { useReportSummary } from "@/features/reports/hooks";
 import { useSales } from "@/features/sales/hooks";
 import { Card, CardContent, CardHeader, Badge, Spinner } from "@/components/ui/card";
-import { formatRupiah, formatDateTime } from "@/lib/format";
+import { formatDateTime } from "@/lib/format";
+import { useTranslation } from "@/features/settings/language-provider";
+import { useCurrencyFormat } from "@/features/settings/currency-provider";
 
 export default function DashboardPage() {
   const summary = useReportSummary();
   const recentSales = useSales({ pageSize: 5 });
+  const { t } = useTranslation();
+  const { format } = useCurrencyFormat();
 
   if (summary.isLoading) {
     return (
@@ -21,11 +25,11 @@ export default function DashboardPage() {
   const s = summary.data;
 
   const cards = [
-    { label: "Pendapatan Hari Ini", value: formatRupiah(s?.todayRevenue ?? 0) },
-    { label: "Transaksi Hari Ini", value: String(s?.todayTransactions ?? 0) },
-    { label: "Produk Aktif", value: String(s?.activeProductCount ?? 0) },
+    { label: t("dashboard.revenueToday"), value: format(s?.todayRevenue ?? 0) },
+    { label: t("dashboard.salesToday"), value: String(s?.todayTransactions ?? 0) },
+    { label: t("dashboard.products"), value: String(s?.activeProductCount ?? 0) },
     {
-      label: "Stok Menipis (≤5)",
+      label: `${t("dashboard.lowStock")} (≤5)`,
       value: String(s?.lowStockCount ?? 0),
       href: "/produk",
       alert: (s?.lowStockCount ?? 0) > 0,
@@ -35,8 +39,8 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-sm text-gray-500">Ringkasan performa toko Anda</p>
+        <h1 className="text-2xl font-bold text-gray-900">{t("dashboard.title")}</h1>
+        <p className="text-sm text-gray-500">{t("dashboard.subtitle")}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -66,10 +70,10 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader
-            title="Transaksi Terbaru"
+            title={t("dashboard.recentSales")}
             action={
               <Link href="/penjualan" className="text-sm font-medium text-blue-600 hover:underline">
-                Lihat semua →
+                {t("dashboard.view")} →
               </Link>
             }
           />
@@ -83,10 +87,10 @@ export default function DashboardPage() {
                 <table className="w-full min-w-[480px] text-left text-sm">
                   <thead className="border-b border-gray-100 text-xs uppercase text-gray-400">
                     <tr>
-                      <th className="px-5 py-2.5 font-semibold">No. Struk</th>
-                      <th className="px-5 py-2.5 font-semibold">Waktu</th>
-                      <th className="px-5 py-2.5 font-semibold">Kasir</th>
-                      <th className="px-5 py-2.5 text-right font-semibold">Total</th>
+                      <th className="px-5 py-2.5 font-semibold">{t("sales.receipt")}</th>
+                      <th className="px-5 py-2.5 font-semibold">{t("dashboard.date")}</th>
+                      <th className="px-5 py-2.5 font-semibold">{t("dashboard.cashier")}</th>
+                      <th className="px-5 py-2.5 text-right font-semibold">{t("dashboard.total")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-50">
@@ -98,7 +102,7 @@ export default function DashboardPage() {
                         </td>
                         <td className="px-5 py-3 text-gray-500">{sale.cashierName}</td>
                         <td className="px-5 py-3 text-right font-semibold">
-                          {formatRupiah(sale.total)}
+                          {format(sale.total)}
                         </td>
                       </tr>
                     ))}
@@ -107,14 +111,14 @@ export default function DashboardPage() {
               </div>
             ) : (
               <p className="px-5 py-10 text-center text-sm text-gray-400">
-                Belum ada transaksi hari ini
+                {t("dashboard.noSales")}
               </p>
             )}
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader title="Produk Terlaris (30 hari)" />
+          <CardHeader title={t("dashboard.bestSellers")} />
           <CardContent className="space-y-3">
             {s && s.topProducts.length > 0 ? (
               s.topProducts.map((p, i) => (
@@ -125,11 +129,11 @@ export default function DashboardPage() {
                     </span>
                     <span className="truncate text-sm text-gray-800">{p.productName}</span>
                   </div>
-                  <Badge variant="info">{p.totalQty} terjual</Badge>
+                  <Badge variant="info">{p.totalQty} {t("dashboard.sold")}</Badge>
                 </div>
               ))
             ) : (
-              <p className="py-6 text-center text-sm text-gray-400">Belum ada data penjualan</p>
+              <p className="py-6 text-center text-sm text-gray-400">{t("dashboard.noSales")}</p>
             )}
           </CardContent>
         </Card>

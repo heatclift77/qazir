@@ -14,7 +14,8 @@ import { DataTable } from "@/components/data-table/data-table";
 import { Badge } from "@/components/ui/card";
 import { Button, Input, Label } from "@/components/ui/form";
 import { Modal } from "@/components/ui/modal";
-import { formatRupiah } from "@/lib/format";
+import { useTranslation } from "@/features/settings/language-provider";
+import { useCurrencyFormat } from "@/features/settings/currency-provider";
 
 interface FormState {
   id: number | null;
@@ -28,6 +29,7 @@ interface FormState {
 const EMPTY_FORM: FormState = { id: null, sku: "", name: "", category: "", price: "", stock: "" };
 
 export default function ProdukPage() {
+  const { format } = useCurrencyFormat();
   const [search, setSearch] = useState("");
   const [form, setForm] = useState<FormState | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
@@ -40,6 +42,7 @@ export default function ProdukPage() {
   const queryClient = useQueryClient();
 
   const isEditing = form !== null && form.id !== null;
+  const { t } = useTranslation();
 
   function openCreate() {
     setFormError(null);
@@ -84,10 +87,10 @@ export default function ProdukPage() {
 
   const columns = useMemo<ColumnDef<Product, unknown>[]>(
     () => [
-      { accessorKey: "sku", header: "SKU" },
+      { accessorKey: "sku", header: t("products.sku") },
       {
         accessorKey: "name",
-        header: "Nama",
+        header: t("products.name"),
         cell: ({ row }) => (
           <div>
             <p className="font-medium text-gray-900">{row.original.name}</p>
@@ -99,184 +102,183 @@ export default function ProdukPage() {
       },
       {
         accessorKey: "price",
-        header: "Harga",
-        cell: ({ getValue }) => formatRupiah(Number(getValue())),
+        header: t("products.price"),
+        cell: ({ getValue }) => format(Number(getValue())),
       },
       {
         accessorKey: "stock",
-        header: "Stok",
+        header: t("products.stock"),
         cell: ({ getValue }) => {
           const stock = Number(getValue());
           return (
             <Badge variant={stock <= 5 ? "warning" : "success"}>
-              {stock <= 5 ? `${stock} — menipis` : stock}
+              {stock <= 5 ? `${stock} — ${t("products.low")}` : stock}
             </Badge>
           );
         },
       },
       {
         accessorKey: "isActive",
-        header: "Status",
+        header: t("products.status"),
         cell: ({ getValue }) =>
-          getValue() ? <Badge variant="info">Aktif</Badge> : <Badge>Arsip</Badge>,
+          getValue() ? <Badge variant="info">{t("products.active")}</Badge> : <Badge>{t("products.inactive")}</Badge>,
       },
       {
         id: "actions",
-        header: "Aksi",
+        header: t("common.actions"),
         cell: ({ row }) => (
           <div className="flex gap-1.5">
             <Button variant="secondary" className="px-2.5 py-1 text-xs" onClick={() => openEdit(row.original)}>
-              Edit
+              {t("common.edit")}
             </Button>
             {row.original.isActive && (
               <Button variant="danger" className="px-2.5 py-1 text-xs" onClick={() => setDeleting(row.original)}>
-                Arsipkan
+                {t("products.archive")}
               </Button>
             )}
           </div>
         ),
       },
     ],
-    []
+    [t, format]
   );
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Produk</h1>
-          <p className="text-sm text-gray-500">
-            Kelola katalog produk toko ({products.data?.meta.total ?? 0} produk)
-          </p>
-        </div>
-        <Button onClick={openCreate}>+ Tambah Produk</Button>
-      </div>
-
-      <Input
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder="Cari nama atau SKU…"
-        inputMode="search"
-        className="w-full sm:max-w-sm"
-      />
-
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-        <DataTable
-          columns={columns}
-          data={products.data?.data ?? []}
-          isLoading={products.isLoading}
-          emptyMessage="Belum ada produk. Tambahkan produk pertama Anda."
-        />
-      </div>
-
-      {/* Dialog tambah/edit */}
-      <Modal
-        open={form !== null}
-        onClose={() => setForm(null)}
-        title={isEditing ? "Edit Produk" : "Tambah Produk"}
-      >
-        {form && (
-          <form onSubmit={handleSubmit} className="space-y-3">
-            <div>
-              <Label htmlFor="sku">SKU</Label>
-              <Input
-                id="sku"
-                value={form.sku}
-                onChange={(e) => setForm({ ...form, sku: e.target.value })}
-                placeholder="SKU-001"
-                required
-              />
-            </div>
-            <div>
-              <Label htmlFor="name">Nama Produk</Label>
-              <Input
-                id="name"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                required
-              />
-            </div>
-            <div>
-              <Label htmlFor="category">Kategori</Label>
-              <Input
-                id="category"
-                value={form.category}
-                onChange={(e) => setForm({ ...form, category: e.target.value })}
-                placeholder="Minuman, Makanan, dll."
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <Label htmlFor="price">Harga (Rp)</Label>
-                <Input
-                  id="price"
-                  type="number"
-                  min={0}
-                  value={form.price}
-                  onChange={(e) => setForm({ ...form, price: e.target.value })}
-                  required
-                />
-              </div>
-              <div>
-                <Label htmlFor="stock">Stok</Label>
-                <Input
-                  id="stock"
-                  type="number"
-                  min={0}
-                  value={form.stock}
-                  onChange={(e) => setForm({ ...form, stock: e.target.value })}
-                  required
-                />
-              </div>
-            </div>
-
-            {formError && (
-              <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{formError}</p>
-            )}
-
-            <div className="flex justify-end gap-2 pt-2">
-              <Button type="button" variant="secondary" onClick={() => setForm(null)}>
-                Batal
-              </Button>
-              <Button type="submit" disabled={createProduct.isPending || updateProduct.isPending}>
-                Simpan
-              </Button>
-            </div>
-          </form>
-        )}
-      </Modal>
-
-      {/* Konfirmasi arsip */}
-      <Modal
-        open={deleting !== null}
-        onClose={() => setDeleting(null)}
-        title="Arsipkan Produk"
-        size="sm"
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setDeleting(null)}>
-              Batal
-            </Button>
-            <Button
-              variant="danger"
-              disabled={archiveProduct.isPending}
-              onClick={() => {
-                if (!deleting) return;
-                archiveProduct.mutate(deleting.id, {
-                  onSuccess: () => setDeleting(null),
-                });
-              }}
-            >
-              Arsipkan
-            </Button>
-          </>
-        }
-      >
-        <p className="text-sm text-gray-600">
-          Produk <strong>{deleting?.name}</strong> akan disembunyikan dari kasir dan daftar aktif.
-          Riwayat transaksi tetap tersimpan.
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">{t("products.title")}</h1>
+        <p className="text-sm text-gray-500">
+          {t("products.subtitle")} ({products.data?.meta.total ?? 0})
         </p>
-      </Modal>
+      </div>
+      <Button onClick={openCreate}>+ {t("products.addProduct")}</Button>
+    </div>
+
+    <Input
+      value={search}
+      onChange={(e) => setSearch(e.target.value)}
+      placeholder={t("products.search")}
+      inputMode="search"
+      className="w-full sm:max-w-sm"
+    />
+
+    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <DataTable
+        columns={columns}
+        data={products.data?.data ?? []}
+        isLoading={products.isLoading}
+        emptyMessage={t("products.empty")}
+      />
+    </div>
+
+    {/* Dialog tambah/edit */}
+    <Modal
+      open={form !== null}
+      onClose={() => setForm(null)}
+      title={isEditing ? t("products.editProduct") : t("products.addProduct")}
+    >
+      {form && (
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div>
+            <Label htmlFor="sku">{t("products.sku")}</Label>
+            <Input
+              id="sku"
+              value={form.sku}
+              onChange={(e) => setForm({ ...form, sku: e.target.value })}
+              placeholder="SKU-001"
+              required
+            />
+          </div>
+          <div>
+            <Label htmlFor="name">{t("products.name")}</Label>
+            <Input
+              id="name"
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              required
+            />
+          </div>
+          <div>
+            <Label htmlFor="category">{t("products.category")}</Label>
+            <Input
+              id="category"
+              value={form.category}
+              onChange={(e) => setForm({ ...form, category: e.target.value })}
+              placeholder={t("products.categoryPh")}
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <Label htmlFor="price">{t("products.price")}</Label>
+              <Input
+                id="price"
+                type="number"
+                min={0}
+                value={form.price}
+                onChange={(e) => setForm({ ...form, price: e.target.value })}
+                required
+              />
+            </div>
+            <div>
+              <Label htmlFor="stock">{t("products.stock")}</Label>
+              <Input
+                id="stock"
+                type="number"
+                min={0}
+                value={form.stock}
+                onChange={(e) => setForm({ ...form, stock: e.target.value })}
+                required
+              />
+            </div>
+          </div>
+
+          {formError && (
+            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{formError}</p>
+          )}
+
+          <div className="flex justify-end gap-2 pt-2">
+            <Button type="button" variant="secondary" onClick={() => setForm(null)}>
+              {t("common.cancel")}
+            </Button>
+            <Button type="submit" disabled={createProduct.isPending || updateProduct.isPending}>
+              {t("products.save")}
+            </Button>
+          </div>
+        </form>
+      )}
+    </Modal>
+
+    {/* Konfirmasi arsip */}
+    <Modal
+      open={deleting !== null}
+      onClose={() => setDeleting(null)}
+      title={t("products.archive")}
+      size="sm"
+      footer={
+        <>
+          <Button variant="secondary" onClick={() => setDeleting(null)}>
+            {t("common.cancel")}
+          </Button>
+          <Button
+            variant="danger"
+            disabled={archiveProduct.isPending}
+            onClick={() => {
+              if (!deleting) return;
+              archiveProduct.mutate(deleting.id, {
+                onSuccess: () => setDeleting(null),
+              });
+            }}
+          >
+            {t("products.archive")}
+          </Button>
+        </>
+      }
+    >
+      <p className="text-sm text-gray-600">
+        {t("products.archive")} <strong>{deleting?.name}</strong>.
+      </p>
+    </Modal>
     </div>
   );
 }

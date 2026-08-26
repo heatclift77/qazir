@@ -28,7 +28,6 @@ export function createContainer() {
     saleService: createSaleService({
       db,
       products: productRepository,
-      settings: settingService,
       cash: cashRepository,
     }),
     settingService,

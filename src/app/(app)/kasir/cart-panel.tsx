@@ -1,7 +1,8 @@
 "use client";
 
-import { Button, Input, Label, Select } from "@/components/ui/form";
-import { formatRupiah } from "@/lib/format";
+import { Button, Input } from "@/components/ui/form";
+import { useTranslation } from "@/features/settings/language-provider";
+import { useCurrencyFormat } from "@/features/settings/currency-provider";
 import type { Product } from "@/features/products/hooks";
 
 export interface CartLine {
@@ -12,29 +13,25 @@ export interface CartLine {
 interface CartPanelProps {
   cart: CartLine[];
   subtotal: number;
-  taxEstimate: number;
   total: number;
-  paymentMethod: "cash" | "qris" | "card";
   error: string | null;
   isPending: boolean;
   checkoutDisabled?: boolean;
-  onPaymentMethodChange: (method: "cash" | "qris" | "card") => void;
   onQuantityChange: (product: Product, quantity: number) => void;
   onRemove: (productId: number) => void;
   onCheckout: () => void;
 }
 
 export function CartPanel(props: CartPanelProps) {
+  const { t } = useTranslation();
+  const { format } = useCurrencyFormat();
   const {
     cart,
     subtotal,
-    taxEstimate,
     total,
-    paymentMethod,
     error,
     isPending,
     checkoutDisabled,
-    onPaymentMethodChange,
     onQuantityChange,
     onRemove,
     onCheckout,
@@ -42,10 +39,10 @@ export function CartPanel(props: CartPanelProps) {
 
   return (
     <div>
-      <h2 className="mb-3 text-base font-semibold text-gray-900">Keranjang</h2>
+      <h2 className="mb-3 text-base font-semibold text-gray-900">{t("kasir.cart")}</h2>
 
       {cart.length === 0 ? (
-        <p className="py-6 text-center text-sm text-gray-500">Keranjang kosong</p>
+        <p className="py-6 text-center text-sm text-gray-500">{t("kasir.emptyCart")}</p>
       ) : (
         <div className="mb-3 max-h-64 space-y-2 overflow-y-auto pr-1">
           {cart.map(({ product, quantity }) => (
@@ -56,7 +53,7 @@ export function CartPanel(props: CartPanelProps) {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-gray-900">{product.name}</p>
                 <p className="text-sm text-gray-500">
-                  {formatRupiah(product.price * quantity)}
+                  {format(product.price * quantity)}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
@@ -94,25 +91,11 @@ export function CartPanel(props: CartPanelProps) {
       )}
 
       <div className="space-y-1 border-t border-gray-100 pt-3 text-right">
-        <p className="text-sm text-gray-500">Subtotal: {formatRupiah(subtotal)}</p>
-        <p className="text-sm text-gray-500">Pajak: {formatRupiah(taxEstimate)}</p>
-        <p className="text-xl font-bold text-gray-900">Total: {formatRupiah(total)}</p>
+        <p className="text-sm text-gray-500">{t("kasir.subtotal")}: {format(subtotal)}</p>
+        <p className="text-xl font-bold text-gray-900">{t("kasir.total")}: {format(total)}</p>
       </div>
 
       <div className="mt-4 space-y-3">
-        <div>
-          <Label htmlFor="payment">Metode Bayar</Label>
-          <Select
-            id="payment"
-            value={paymentMethod}
-            onChange={(e) => onPaymentMethodChange(e.target.value as "cash" | "qris" | "card")}
-          >
-            <option value="cash">Tunai</option>
-            <option value="qris">QRIS</option>
-            <option value="card">Kartu</option>
-          </Select>
-        </div>
-
         {error && (
           <p className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-600">
             {error}
@@ -121,7 +104,7 @@ export function CartPanel(props: CartPanelProps) {
 
         {checkoutDisabled && (
           <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm font-medium text-amber-700">
-            Sesi kas belum dibuka. Buka sesi di menu Kas.
+            {t("session.banner")}
           </p>
         )}
 
@@ -131,7 +114,7 @@ export function CartPanel(props: CartPanelProps) {
           disabled={cart.length === 0 || isPending || checkoutDisabled}
           onClick={onCheckout}
         >
-          {isPending ? "Memproses…" : "Bayar & Selesaikan"}
+          {isPending ? t("common.loading") : t("kasir.checkout")}
         </Button>
       </div>
     </div>

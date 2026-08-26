@@ -1,7 +1,8 @@
 "use client";
 
 import type { SessionReport } from "@/features/cash/hooks";
-import { formatDateTime, formatRupiah } from "@/lib/format";
+import { formatDateTime } from "@/lib/format";
+import { useCurrencyFormat } from "@/features/settings/currency-provider";
 
 export function ReportView({
   report,
@@ -10,11 +11,12 @@ export function ReportView({
   report: SessionReport;
   kind: "x" | "z";
 }) {
+  const { format } = useCurrencyFormat();
   const rows: Array<[string, string, boolean?]> = [
-    ["Saldo Awal", formatRupiah(report.openingFloat)],
-    ["Penjualan Tunai", formatRupiah(report.cashSales)],
-    ["Uang Masuk", formatRupiah(report.movementIn)],
-    ["Uang Keluar", `-${formatRupiah(report.movementOut)}`],
+    ["Saldo Awal", format(report.openingFloat)],
+    ["Penjualan Tunai", format(report.cashSales)],
+    ["Uang Masuk", format(report.movementIn)],
+    ["Uang Keluar", `-${format(report.movementOut)}`],
   ];
 
   return (
@@ -57,15 +59,12 @@ export function ReportView({
       <div className="mt-1 space-y-0.5">
         <Row label="Transaksi" value={String(report.transactions)} />
         <Row label="Item Terjual" value={String(report.itemsSold)} />
-        <Row label="Penjualan Kotor" value={formatRupiah(report.grossSales)} />
+        <Row label="Penjualan Kotor" value={format(report.grossSales)} />
         {report.discountTotal > 0 && (
-          <Row label="Diskon" value={`-${formatRupiah(report.discountTotal)}`} />
+          <Row label="Diskon" value={`-${format(report.discountTotal)}`} />
         )}
-        <Row label="Pajak" value={formatRupiah(report.taxTotal)} />
-        <Row label="Total Bersih" value={formatRupiah(report.netSales)} bold />
-        <Row label="— Tunai" value={formatRupiah(report.cashSales)} />
-        <Row label="— QRIS" value={formatRupiah(report.qrisSales)} />
-        <Row label="— Kartu" value={formatRupiah(report.cardSales)} />
+        <Row label="Total Bersih" value={format(report.netSales)} bold />
+        <Row label="— Tunai" value={format(report.cashSales)} />
       </div>
 
       <div className="my-2 border-t border-dashed border-black" />
@@ -74,13 +73,13 @@ export function ReportView({
         {rows.map(([label, value]) => (
           <Row key={label} label={label} value={value} />
         ))}
-        <Row label="Kas Harus Ada" value={formatRupiah(report.expectedCash)} bold />
+        <Row label="Kas Harus Ada" value={format(report.expectedCash)} bold />
         {kind === "z" && report.countedCash !== null && (
           <>
-            <Row label="Kas Dihitung Fisik" value={formatRupiah(report.countedCash)} bold />
+            <Row label="Kas Dihitung Fisik" value={format(report.countedCash)} bold />
             <Row
               label="Selisih"
-              value={`${(report.variance ?? 0) >= 0 ? "+" : ""}${formatRupiah(report.variance ?? 0)}`}
+              value={`${(report.variance ?? 0) >= 0 ? "+" : ""}${format(report.variance ?? 0)}`}
               bold
             />
           </>

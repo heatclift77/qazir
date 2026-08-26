@@ -15,11 +15,8 @@ export interface SessionReport {
   itemsSold: number;
   grossSales: number;
   discountTotal: number;
-  taxTotal: number;
   netSales: number;
   cashSales: number;
-  qrisSales: number;
-  cardSales: number;
   movementIn: number;
   movementOut: number;
   expectedCash: number;
@@ -83,7 +80,6 @@ export function createCashService(deps: CashServiceDeps): CashService {
     let itemsSold = 0;
     let grossSales = 0;
     let discountTotal = 0;
-    let taxTotal = 0;
     let netSales = 0;
 
     const saleRows = deps.sales.listBySession(session.id);
@@ -92,16 +88,11 @@ export function createCashService(deps: CashServiceDeps): CashService {
       itemsSold += deps.sales.sumQuantityBySale(s.id);
       grossSales += s.subtotal;
       discountTotal += s.discount ?? 0;
-      taxTotal += s.tax_amount;
       netSales += s.total;
     }
 
-    const methodTotals = { cash: 0, qris: 0, card: 0 };
     let cashNet = 0;
     for (const p of payments) {
-      if (p.method in methodTotals) {
-        methodTotals[p.method as keyof typeof methodTotals] += p.amount - p.change_due;
-      }
       if (p.method === "cash") cashNet += p.amount - p.change_due;
     }
 
@@ -126,11 +117,8 @@ export function createCashService(deps: CashServiceDeps): CashService {
       itemsSold,
       grossSales,
       discountTotal,
-      taxTotal,
       netSales,
       cashSales: cashNet,
-      qrisSales: methodTotals.qris,
-      cardSales: methodTotals.card,
       movementIn,
       movementOut,
       expectedCash,

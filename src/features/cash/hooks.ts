@@ -13,11 +13,8 @@ export interface SessionReport {
   itemsSold: number;
   grossSales: number;
   discountTotal: number;
-  taxTotal: number;
   netSales: number;
   cashSales: number;
-  qrisSales: number;
-  cardSales: number;
   movementIn: number;
   movementOut: number;
   expectedCash: number;

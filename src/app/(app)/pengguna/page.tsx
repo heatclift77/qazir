@@ -13,6 +13,7 @@ import { DataTable } from "@/components/data-table/data-table";
 import { Badge } from "@/components/ui/card";
 import { Button, Input, Label, Select } from "@/components/ui/form";
 import { Modal } from "@/components/ui/modal";
+import { useTranslation } from "@/features/settings/language-provider";
 
 interface FormState {
   id: number | null;
@@ -25,6 +26,7 @@ interface FormState {
 const EMPTY_FORM: FormState = { id: null, username: "", name: "", role: "kasir", password: "" };
 
 export default function PenggunaPage() {
+  const { t } = useTranslation();
   const users = useUsers();
   const createUser = useCreateUser();
   const updateUser = useUpdateUser();
@@ -61,23 +63,23 @@ export default function PenggunaPage() {
 
   const columns = useMemo<ColumnDef<ManagedUser, unknown>[]>(
     () => [
-      { accessorKey: "username", header: "Username" },
-      { accessorKey: "name", header: "Nama" },
+      { accessorKey: "username", header: t("users.username") },
+      { accessorKey: "name", header: t("users.name") },
       {
         accessorKey: "role",
-        header: "Peran",
+        header: t("users.role"),
         cell: ({ getValue }) =>
-          getValue() === "admin" ? <Badge variant="info">Admin</Badge> : <Badge>Kasir</Badge>,
+          getValue() === "admin" ? <Badge variant="info">{t("users.admin")}</Badge> : <Badge>{t("users.cashier")}</Badge>,
       },
       {
         accessorKey: "isActive",
-        header: "Status",
+        header: t("users.status"),
         cell: ({ row }) => (
           <div className="flex items-center gap-2">
             {row.original.isActive ? (
-              <Badge variant="success">Aktif</Badge>
+              <Badge variant="success">{t("users.active")}</Badge>
             ) : (
-              <Badge variant="danger">Nonaktif</Badge>
+              <Badge variant="danger">{t("users.inactive")}</Badge>
             )}
             <button
               onClick={() =>
@@ -88,14 +90,14 @@ export default function PenggunaPage() {
               }
               className="text-xs text-blue-600 hover:underline"
             >
-              {row.original.isActive ? "Nonaktifkan" : "Aktifkan"}
+              {row.original.isActive ? t("users.deactivate") : t("users.activate")}
             </button>
           </div>
         ),
       },
       {
         id: "actions",
-        header: "Aksi",
+        header: t("common.actions"),
         cell: ({ row }) => (
           <div className="flex gap-1.5">
             <Button
@@ -111,138 +113,140 @@ export default function PenggunaPage() {
                 })
               }
             >
-              Edit
+              {t("common.edit")}
             </Button>
             <Button
               variant="danger"
               className="px-2.5 py-1 text-xs"
               onClick={() => setDeleting(row.original)}
             >
-              Hapus
+              {t("common.delete")}
             </Button>
           </div>
         ),
       },
     ],
-    [updateUser]
+    [updateUser, t]
   );
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Pengguna</h1>
-          <p className="text-sm text-gray-500">Kelola akun admin dan kasir</p>
-        </div>
-        <Button onClick={() => { setFormError(null); setForm({ ...EMPTY_FORM }); }}>
-          + Tambah Pengguna
-        </Button>
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">{t("users.title")}</h1>
+        <p className="text-sm text-gray-500">{t("users.subtitle")}</p>
       </div>
+      <Button onClick={() => { setFormError(null); setForm({ ...EMPTY_FORM }); }}>
+        + {t("users.addUser")}
+      </Button>
+    </div>
 
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-        <DataTable
-          columns={columns}
-          data={users.data ?? []}
-          isLoading={users.isLoading}
-          emptyMessage="Belum ada pengguna"
-        />
-      </div>
+    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <DataTable
+        columns={columns}
+        data={users.data ?? []}
+        isLoading={users.isLoading}
+        emptyMessage={t("users.empty")}
+      />
+    </div>
 
-      <Modal
-        open={form !== null}
-        onClose={() => setForm(null)}
-        title={form?.id ? "Edit Pengguna" : "Tambah Pengguna"}
-      >
-        {form && (
-          <form onSubmit={handleSubmit} className="space-y-3">
-            <div>
-              <Label htmlFor="username">Username</Label>
-              <Input
-                id="username"
-                value={form.username}
-                onChange={(e) => setForm({ ...form, username: e.target.value })}
-                disabled={form.id !== null}
-                required
-              />
-            </div>
-            <div>
-              <Label htmlFor="name">Nama Lengkap</Label>
-              <Input
-                id="name"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                required
-              />
-            </div>
-            <div>
-              <Label htmlFor="role">Peran</Label>
-              <Select
-                id="role"
-                value={form.role}
-                onChange={(e) => setForm({ ...form, role: e.target.value as "admin" | "kasir" })}
-              >
-                <option value="kasir">Kasir</option>
-                <option value="admin">Admin</option>
-              </Select>
-            </div>
-            <div>
-              <Label htmlFor="password">
-                Password {form.id !== null && <span className="font-normal text-gray-400">(kosongkan jika tidak diubah)</span>}
-              </Label>
-              <Input
-                id="password"
-                type="password"
-                value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })}
-                required={form.id === null}
-                minLength={6}
-              />
-            </div>
-
-            {formError && (
-              <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{formError}</p>
-            )}
-
-            <div className="flex justify-end gap-2 pt-2">
-              <Button type="button" variant="secondary" onClick={() => setForm(null)}>
-                Batal
-              </Button>
-              <Button type="submit" disabled={createUser.isPending || updateUser.isPending}>
-                Simpan
-              </Button>
-            </div>
-          </form>
-        )}
-      </Modal>
-
-      <Modal
-        open={deleting !== null}
-        onClose={() => setDeleting(null)}
-        title="Hapus Pengguna"
-        size="sm"
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setDeleting(null)}>
-              Batal
-            </Button>
-            <Button
-              variant="danger"
-              disabled={deleteUser.isPending}
-              onClick={() => {
-                if (!deleting) return;
-                deleteUser.mutate(deleting.id, { onSuccess: () => setDeleting(null) });
-              }}
+    <Modal
+      open={form !== null}
+      onClose={() => setForm(null)}
+      title={form?.id ? t("users.editUser") : t("users.createUser")}
+    >
+      {form && (
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div>
+            <Label htmlFor="username">{t("users.username")}</Label>
+            <Input
+              id="username"
+              value={form.username}
+              onChange={(e) => setForm({ ...form, username: e.target.value })}
+              disabled={form.id !== null}
+              required
+            />
+          </div>
+          <div>
+            <Label htmlFor="name">{t("users.name")}</Label>
+            <Input
+              id="name"
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              required
+            />
+          </div>
+          <div>
+            <Label htmlFor="role">{t("users.role")}</Label>
+            <Select
+              id="role"
+              value={form.role}
+              onChange={(e) => setForm({ ...form, role: e.target.value as "admin" | "kasir" })}
             >
-              Hapus
+              <option value="kasir">{t("users.cashier")}</option>
+              <option value="admin">{t("users.admin")}</option>
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="password">
+              {t("login.password")}{" "}
+              {form.id !== null && (
+                <span className="font-normal text-gray-400">({t("users.passwordPh")})</span>
+              )}
+            </Label>
+            <Input
+              id="password"
+              type="password"
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              required={form.id === null}
+              minLength={6}
+            />
+          </div>
+
+          {formError && (
+            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{formError}</p>
+          )}
+
+          <div className="flex justify-end gap-2 pt-2">
+            <Button type="button" variant="secondary" onClick={() => setForm(null)}>
+              {t("common.cancel")}
             </Button>
-          </>
-        }
-      >
-        <p className="text-sm text-gray-600">
-          Yakin ingin menghapus akun <strong>{deleting?.username}</strong>? Aksi ini tidak dapat
-          dibatalkan.
-        </p>
-      </Modal>
+            <Button type="submit" disabled={createUser.isPending || updateUser.isPending}>
+              {t("common.save")}
+            </Button>
+          </div>
+        </form>
+      )}
+    </Modal>
+
+    <Modal
+      open={deleting !== null}
+      onClose={() => setDeleting(null)}
+      title={t("users.delete")}
+      size="sm"
+      footer={
+        <>
+          <Button variant="secondary" onClick={() => setDeleting(null)}>
+            {t("common.cancel")}
+          </Button>
+          <Button
+            variant="danger"
+            disabled={deleteUser.isPending}
+            onClick={() => {
+              if (!deleting) return;
+              deleteUser.mutate(deleting.id, { onSuccess: () => setDeleting(null) });
+            }}
+          >
+            {t("common.delete")}
+          </Button>
+        </>
+      }
+    >
+      <p className="text-sm text-gray-600">
+        {t("users.deleteConfirm")} <strong>{deleting?.username}</strong>?
+      </p>
+    </Modal>
     </div>
   );
 }

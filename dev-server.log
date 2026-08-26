@@ -562,3 +562,398 @@ Deleting this directory while Next.js is running can lead to undefined behavior.
 }
  GET / 500 in 83ms (next.js: 55ms, proxy.ts: 7ms, application-code: 20ms)
 [browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\(app)\page.js'
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 6.7s (next.js: 6.6s, proxy.ts: 5ms, application-code: 91ms)
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 47ms (next.js: 19ms, proxy.ts: 8ms, application-code: 20ms)
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 65ms (next.js: 29ms, proxy.ts: 13ms, application-code: 23ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 29ms (next.js: 16ms, proxy.ts: 3ms, application-code: 10ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 30ms (next.js: 14ms, proxy.ts: 4ms, application-code: 13ms)
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 24ms (next.js: 13ms, proxy.ts: 3ms, application-code: 8ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 33ms (next.js: 18ms, proxy.ts: 5ms, application-code: 10ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 32ms (next.js: 18ms, proxy.ts: 6ms, application-code: 8ms)
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 34ms (next.js: 20ms, proxy.ts: 6ms, application-code: 8ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 25ms (next.js: 12ms, proxy.ts: 5ms, application-code: 8ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 32ms (next.js: 7ms, proxy.ts: 17ms, application-code: 8ms)
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 23ms (next.js: 7ms, proxy.ts: 4ms, application-code: 12ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 24ms (next.js: 11ms, proxy.ts: 3ms, application-code: 11ms)
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 20ms (next.js: 8ms, proxy.ts: 4ms, application-code: 8ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 24ms (next.js: 11ms, proxy.ts: 5ms, application-code: 8ms)
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 22ms (next.js: 7ms, proxy.ts: 4ms, application-code: 11ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 26ms (next.js: 8ms, proxy.ts: 5ms, application-code: 13ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 22ms (next.js: 11ms, proxy.ts: 4ms, application-code: 8ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 30ms (next.js: 14ms, proxy.ts: 5ms, application-code: 11ms)
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 35ms (next.js: 17ms, proxy.ts: 8ms, application-code: 11ms)
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 31ms (next.js: 11ms, proxy.ts: 10ms, application-code: 11ms)
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\app\login\page.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\app\\login\\page.js',
+  page: '/login'
+}
+⨯ Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'
+    at ignore-listed frames {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Pongo\\Documents\\qazir\\.next\\dev\\server\\pages\\_document.js'
+}
+ GET /login?next=%2F 500 in 40ms (next.js: 17ms, proxy.ts: 11ms, application-code: 12ms)
+[browser] Uncaught Error: ENOENT: no such file or directory, open 'C:\Users\Pongo\Documents\qazir\.next\dev\server\pages\_document.js'

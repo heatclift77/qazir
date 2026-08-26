@@ -32,7 +32,7 @@ export interface SaleListResponse {
 
 export interface CheckoutPayload {
   items: Array<{ productId: number; quantity: number }>;
-  paymentMethod: "cash" | "qris" | "card";
+  paymentMethod?: "cash";
   discount?: number;
   amountPaid?: number;
   note?: string;

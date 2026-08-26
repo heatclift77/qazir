@@ -1,12 +1,17 @@
 import type { Db } from "@/server/db/connection";
+import { isLocale, DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locales";
+import { isCurrency, DEFAULT_CURRENCY, type Currency } from "@/lib/currency";
 
-const TAX_RATE_KEY = "tax_rate";
+const LANGUAGE_KEY = "language";
+const CURRENCY_KEY = "currency";
 
 export interface SettingService {
   get(key: string): string | null;
   set(key: string, value: string): void;
-  getTaxRate(): number;
-  setTaxRate(rate: number): void;
+  getLanguage(): Locale;
+  setLanguage(locale: Locale): void;
+  getCurrency(): Currency;
+  setCurrency(currency: Currency): void;
 }
 
 export function createSettingService(db: Db): SettingService {
@@ -24,14 +29,22 @@ export function createSettingService(db: Db): SettingService {
       ).run(key, value);
     },
 
-    getTaxRate(): number {
-      const raw = this.get(TAX_RATE_KEY);
-      const rate = Number(raw);
-      return Number.isFinite(rate) && rate >= 0 ? rate : 0;
+    getLanguage(): Locale {
+      const raw = this.get(LANGUAGE_KEY);
+      return isLocale(raw) ? raw : DEFAULT_LOCALE;
     },
 
-    setTaxRate(rate: number): void {
-      this.set(TAX_RATE_KEY, String(rate));
+    setLanguage(locale: Locale): void {
+      this.set(LANGUAGE_KEY, locale);
+    },
+
+    getCurrency(): Currency {
+      const raw = this.get(CURRENCY_KEY);
+      return isCurrency(raw) ? raw : DEFAULT_CURRENCY;
+    },
+
+    setCurrency(currency: Currency): void {
+      this.set(CURRENCY_KEY, currency);
     },
   };
 }

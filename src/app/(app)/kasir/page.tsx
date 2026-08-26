@@ -10,7 +10,8 @@ import { Badge, Card, Spinner } from "@/components/ui/card";
 import { Button, Input } from "@/components/ui/form";
 import { Modal } from "@/components/ui/modal";
 import { Receipt } from "@/components/receipt/receipt";
-import { formatRupiah } from "@/lib/format";
+import { useTranslation } from "@/features/settings/language-provider";
+import { useCurrencyFormat } from "@/features/settings/currency-provider";
 import { CartPanel, type CartLine } from "./cart-panel";
 
 interface CheckoutResult {
@@ -23,14 +24,15 @@ export default function KasirPage() {
   const checkout = useCheckout();
   const { data: user } = useMe();
   const cashSession = useCurrentSession();
+  const { format } = useCurrencyFormat();
 
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState<CartLine[]>([]);
-  const [paymentMethod, setPaymentMethod] = useState<"cash" | "qris" | "card">("cash");
   const [result, setResult] = useState<CheckoutResult | null>(null);
   const [cartSheetOpen, setCartSheetOpen] = useState(false);
   const [lastSale, setLastSale] = useState<Sale | null>(null);
   const { printSale, printReceipt } = usePrintReceipt();
+  const { t } = useTranslation();
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -41,9 +43,7 @@ export default function KasirPage() {
   }, [products.data, search]);
 
   const subtotal = cart.reduce((sum, l) => sum + l.product.price * l.quantity, 0);
-  // Estimasi pajak mengikuti tarif server (dihitung ulang & final di backend).
-  const taxEstimate = Math.round(subtotal * 0.11);
-  const total = subtotal + taxEstimate;
+  const total = subtotal;
   const cartItemCount = cart.reduce((sum, l) => sum + l.quantity, 0);
 
   function addToCart(product: Product) {
@@ -73,7 +73,6 @@ export default function KasirPage() {
     checkout.mutate(
       {
         items: cart.map((l) => ({ productId: l.product.id, quantity: l.quantity })),
-        paymentMethod,
       },
       {
         onSuccess: (sale) => {
@@ -93,10 +92,7 @@ export default function KasirPage() {
     <CartPanel
       cart={cart}
       subtotal={subtotal}
-      taxEstimate={taxEstimate}
       total={total}
-      paymentMethod={paymentMethod}
-      onPaymentMethodChange={setPaymentMethod}
       error={checkout.isError ? checkout.error.message : null}
       isPending={checkout.isPending}
       checkoutDisabled={!cashSession.isLoading && !cashSession.data}
@@ -109,23 +105,21 @@ export default function KasirPage() {
   return (
     <div className="space-y-4 pb-28 xl:pb-0">
       <div>
-        <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Kasir</h1>
+        <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">{t("kasir.title")}</h1>
         <p className="text-sm text-gray-500">
-          Halo{user ? `, ${user.name}` : ""}! Pilih produk untuk memulai transaksi.
+          {t("kasir.subtitle", { name: user?.name ?? "" })}
         </p>
       </div>
 
       {/* Banner sesi kas belum dibuka */}
       {cashSession.isSuccess && !cashSession.data && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
-          <p className="text-sm font-medium text-amber-800">
-            Sesi kas belum dibuka — transaksi tidak dapat diproses.
-          </p>
+          <p className="text-sm font-medium text-amber-800">{t("session.banner")}</p>
           <a
             href="/kas"
             className="rounded-lg bg-amber-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-amber-700"
           >
-            Buka Sesi Kas
+            {t("session.open")}
           </a>
         </div>
       )}
@@ -136,7 +130,7 @@ export default function KasirPage() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari nama atau SKU produk…"
+            placeholder={t("kasir.searchProduct")}
             inputMode="search"
             className="mb-4"
           />
@@ -159,7 +153,7 @@ export default function KasirPage() {
                   </span>
                   <span className="block truncate text-xs text-gray-500">{p.sku}</span>
                   <span className="mt-auto block pt-2 text-base font-bold text-blue-700">
-                    {formatRupiah(p.price)}
+                    {format(p.price)}
                   </span>
                   <Badge
                     variant={p.stock <= 5 ? "warning" : "neutral"}
@@ -192,10 +186,10 @@ export default function KasirPage() {
               <p className="truncate text-sm font-semibold text-gray-900">
                 {cartItemCount} item
               </p>
-              <p className="truncate text-lg font-bold text-blue-700">{formatRupiah(total)}</p>
+              <p className="truncate text-lg font-bold text-blue-700">{format(total)}</p>
             </div>
             <Button onClick={() => setCartSheetOpen(true)} className="shrink-0 px-6">
-              Lihat Keranjang
+              {t("kasir.cart")}
             </Button>
           </div>
         </div>
@@ -210,7 +204,7 @@ export default function KasirPage() {
       <Modal
         open={result !== null}
         onClose={() => setResult(null)}
-        title="Transaksi Berhasil"
+        title={t("kasir.success")}
         size="sm"
       >
         {result && (
@@ -219,7 +213,7 @@ export default function KasirPage() {
               ✓
             </div>
             <p className="font-mono text-sm text-gray-500">{result.receiptNo}</p>
-            <p className="text-2xl font-bold text-gray-900">{formatRupiah(result.total)}</p>
+            <p className="text-2xl font-bold text-gray-900">{format(result.total)}</p>
             <div className="flex gap-2">
               <Button
                 variant="secondary"
@@ -227,10 +221,10 @@ export default function KasirPage() {
                 disabled={!lastSale}
                 onClick={() => lastSale && printReceipt(lastSale)}
               >
-                Cetak Struk
+                {t("kasir.printReceipt")}
               </Button>
               <Button variant="primary" className="mt-4 flex-1" onClick={() => setResult(null)}>
-                Transaksi Baru
+                {t("kasir.newTransaction")}
               </Button>
             </div>
           </div>
